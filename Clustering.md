@@ -1,5 +1,3 @@
-# Clustering
-
 ## cluster_smallmem and cluster_fast: what's the difference?
 
 There is a small difference between them: `--cluster_fast` will sort your sequences by length with the longest sequences first. If two sequences are equally long, they will be sorted alphabetically on the sequence label (identifier in fasta header) as the second key. `--cluster_smallmem` will not sort them, but it will check that the sequences are in length-sorted order, unless you specify the `--usersort` option, in which case it will not check. This behaviour is similar to `usearch`, as we try to make `vsearch` behave like `usearch` in most cases. 
