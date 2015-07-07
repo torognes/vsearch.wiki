@@ -3,6 +3,5 @@ Welcome to the vsearch wiki! You will find here more documentation material rega
 You can also get help by visiting the [VSEARCH Web Forum](https://groups.google.com/forum/#!forum/vsearch-forum).
 
 # Frequently Asked Questions
-* [Multiple Sequence Alignment](https://github.com/torognes/vsearch/wiki/MSA)
 * [Chimera detection](https://github.com/torognes/vsearch/wiki/Chimera)
 * [Clustering](https://github.com/torognes/vsearch/wiki/Clustering)
