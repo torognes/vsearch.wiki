@@ -5,3 +5,4 @@ You can also get help by visiting the [VSEARCH Web Forum](https://groups.google.
 # Frequently Asked Questions
 * [Chimera detection](https://github.com/torognes/vsearch/wiki/Chimera)
 * [Clustering](https://github.com/torognes/vsearch/wiki/Clustering)
+* [prefix dereplication]()
