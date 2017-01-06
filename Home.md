@@ -6,3 +6,4 @@ You can also get help by visiting the [VSEARCH Web Forum](https://groups.google.
 * [Chimera detection](https://github.com/torognes/vsearch/wiki/Chimera)
 * [Clustering](https://github.com/torognes/vsearch/wiki/Clustering)
 * [prefix dereplication](https://github.com/torognes/vsearch/wiki/prefix-dereplication)
+* [Abundance-based vs. distance-based greedy clustering](https://github.com/torognes/vsearch/wiki/Difference-between-abundance-based-and-distance-based-greedy-clustering-%28AGC-vs.-DGC%29)
