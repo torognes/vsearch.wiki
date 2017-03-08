@@ -100,13 +100,12 @@ for f in *_R1_*.fastq; do
         --output $s.derep.fasta \
         --sizeout \
         --uc $s.derep.uc \
-	--relabel $s. \
+        --relabel $s. \
         --fasta_width 0
 
 done
 
-echo Sum of unique sequences in each sample: $(cat *.derep.fasta | grep -c "^>"\
-)
+echo Sum of unique sequences in each sample: $(cat *.derep.fasta | grep -c "^>")
 
 # At this point there should be one fasta file for each sample                  
 # It should be quality filtered and dereplicated.                               
@@ -149,8 +148,7 @@ $VSEARCH --threads $THREADS \
     --uc all.preclustered.uc \
     --centroids all.preclustered.fasta
 
-echo Unique sequences after preclustering: $(grep -c "^>" all.preclustered.fast\
-a)
+echo Unique sequences after preclustering: $(grep -c "^>" all.preclustered.fasta)
 
 echo
 echo De novo chimera detection
@@ -162,8 +160,7 @@ $VSEARCH --threads $THREADS \
     --fasta_width 0 \
     --nonchimeras all.denovo.nonchimeras.fasta \
 
-echo Unique sequences after de novo chimera detection: $(grep -c "^>" all.denov\
-o.nonchimeras.fasta)
+echo Unique sequences after de novo chimera detection: $(grep -c "^>" all.denovo.nonchimeras.fasta)
 
 echo
 echo Reference chimera detection
@@ -176,26 +173,21 @@ $VSEARCH --threads $THREADS \
     --fasta_width 0 \
     --nonchimeras all.ref.nonchimeras.fasta
 
-echo Unique sequences after reference-based chimera detection: $(grep -c "^>" a\
-ll.ref.nonchimeras.fasta)
+echo Unique sequences after reference-based chimera detection: $(grep -c "^>" all.ref.nonchimeras.fasta)
 
 echo
 echo Extract all non-chimeric, non-singleton sequences, dereplicated
 
-$PERL ../map.pl all.derep.fasta all.preclustered.uc all.ref.nonchimeras.fasta >\
- all.nonchimeras.derep.fasta
+$PERL ../map.pl all.derep.fasta all.preclustered.uc all.ref.nonchimeras.fasta > all.nonchimeras.derep.fasta
 
-echo Unique non-chimeric, non-singleton sequences: $(grep -c "^>" all.nonchimer\
-as.derep.fasta)
+echo Unique non-chimeric, non-singleton sequences: $(grep -c "^>" all.nonchimeras.derep.fasta)
 
 echo
 echo Extract all non-chimeric, non-singleton sequences in each sample
 
-$PERL ../map.pl all.fasta all.derep.uc all.nonchimeras.derep.fasta > all.nonchi\
-meras.fasta
+$PERL ../map.pl all.fasta all.derep.uc all.nonchimeras.derep.fasta > all.nonchimeras.fasta
 
-echo Sum of unique non-chimeric, non-singleton sequences in each sample: $(grep\
- -c "^>" all.nonchimeras.fasta)
+echo Sum of unique non-chimeric, non-singleton sequences in each sample: $(grep -c "^>" all.nonchimeras.fasta)
 
 echo
 echo Cluster at 97% and relabel with OTU_n, generate OTU table
