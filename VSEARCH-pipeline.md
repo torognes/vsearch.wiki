@@ -218,7 +218,7 @@ date
 
 The perl script `map.pl` can be found below.
 
-```
+```perl
 #!/usr/bin/perl -w                                                              
 
 use warnings;
