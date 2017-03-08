@@ -31,7 +31,7 @@ echo Obtaining Gold reference database for chimera detection
 if [ ! -e gold.fasta ]; then
 
     if [ ! -e Silva.gold.bacteria.zip ]; then
-	wget https://www.mothur.org/w/images/f/f1/Silva.gold.bacteria.zip
+        wget https://www.mothur.org/w/images/f/f1/Silva.gold.bacteria.zip
     fi
 
     echo Decompressing and reformatting...
@@ -78,18 +78,18 @@ for f in *_R1_*.fastq; do
 
     $VSEARCH --threads $THREADS \
         --fastq_eestats $s.merged.fastq \
-	--output $s.stats
+        --output $s.stats
     echo
     echo Quality filtering
 
     $VSEARCH --threads $THREADS \
         --fastq_filter $s.merged.fastq \
-	--fastq_maxee 0.5 \
+        --fastq_maxee 0.5 \
         --fastq_minlen 225 \
         --fastq_maxlen 275 \
         --fastq_maxns 0 \
         --fastaout $s.filtered.fasta \
-	--fasta_width 0
+        --fasta_width 0
 
     echo
     echo Dereplicate at sample level and relabel with sample_n
@@ -97,7 +97,7 @@ for f in *_R1_*.fastq; do
     $VSEARCH --threads $THREADS \
         --derep_fulllength $s.filtered.fasta \
         --strand plus \
-	--output $s.derep.fasta \
+        --output $s.derep.fasta \
         --sizeout \
         --uc $s.derep.uc \
 	--relabel $s. \
