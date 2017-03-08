@@ -5,7 +5,7 @@ This is an example of how you may use VSEARCH to process a 16S rRNA dataset and 
 First you'll find the main shell script to perform the processing. Below that you will find
 a perl script to perform extraction of filtered fasta sequences used by the main script.
 
-```
+```sh
 #!/bin/sh                                                                       
 
 # This is an example of a pipeline using vsearch to process data in the         
