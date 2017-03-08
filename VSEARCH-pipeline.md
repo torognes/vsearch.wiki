@@ -1,4 +1,4 @@
-## VSEARCH pipeline
+## Example script
 
 This is an example of how you may use VSEARCH to process a 16S rRNA dataset and obtain OTUs.
 
