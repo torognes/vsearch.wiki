@@ -50,8 +50,7 @@ cd MiSeq_SOP
 echo
 echo Checking FASTQ format version for one file
 
-$VSEARCH --threads $THREADS \
-    --fastq_chars $(ls -1 *.fastq | head -1)
+$VSEARCH --fastq_chars $(ls -1 *.fastq | head -1)
 
 # Process samples                                                               
 
@@ -65,8 +64,8 @@ for f in *_R1_*.fastq; do
     echo Processing sample $s
     echo ====================================
 
-    $VSEARCH --threads $THREADS \
-        --fastq_mergepairs $f \
+    $VSEARCH --fastq_mergepairs $f \
+        --threads $THREADS \
         --reverse $r \
         --fastq_minovlen 200 \
         --fastq_maxdiffs 15 \
@@ -79,14 +78,12 @@ for f in *_R1_*.fastq; do
     echo
     echo Calculate quality statistics
 
-    $VSEARCH --threads $THREADS \
-        --fastq_eestats $s.merged.fastq \
+    $VSEARCH --fastq_eestats $s.merged.fastq \
         --output $s.stats
     echo
     echo Quality filtering
 
-    $VSEARCH --threads $THREADS \
-        --fastq_filter $s.merged.fastq \
+    $VSEARCH --fastq_filter $s.merged.fastq \
         --fastq_maxee 0.5 \
         --fastq_minlen 225 \
         --fastq_maxlen 275 \
@@ -97,8 +94,7 @@ for f in *_R1_*.fastq; do
     echo
     echo Dereplicate at sample level and relabel with sample_n
 
-    $VSEARCH --threads $THREADS \
-        --derep_fulllength $s.filtered.fasta \
+    $VSEARCH --derep_fulllength $s.filtered.fasta \
         --strand plus \
         --output $s.derep.fasta \
         --sizeout \
@@ -127,8 +123,7 @@ cat *.derep.fasta > all.fasta
 echo
 echo Dereplicate across samples and remove singletons
 
-$VSEARCH --threads $THREADS \
-    --derep_fulllength all.fasta \
+$VSEARCH --derep_fulllength all.fasta \
     --minuniquesize 2 \
     --sizein \
     --sizeout \
@@ -141,8 +136,8 @@ echo Unique non-singleton sequences: $(grep -c "^>" all.derep.fasta)
 echo
 echo Precluster at 98% before chimera detection
 
-$VSEARCH --threads $THREADS \
-    --cluster_size all.derep.fasta \
+$VSEARCH --cluster_size all.derep.fasta \
+    --threads $THREADS \
     --id 0.98 \
     --strand plus \
     --sizein \
@@ -156,8 +151,7 @@ echo Unique sequences after preclustering: $(grep -c "^>" all.preclustered.fasta
 echo
 echo De novo chimera detection
 
-$VSEARCH --threads $THREADS \
-    --uchime_denovo all.preclustered.fasta \
+$VSEARCH --uchime_denovo all.preclustered.fasta \
     --sizein \
     --sizeout \
     --fasta_width 0 \
@@ -168,8 +162,8 @@ echo Unique sequences after de novo chimera detection: $(grep -c "^>" all.denovo
 echo
 echo Reference chimera detection
 
-$VSEARCH --threads $THREADS \
-    --uchime_ref all.denovo.nonchimeras.fasta \
+$VSEARCH --uchime_ref all.denovo.nonchimeras.fasta \
+    --threads $THREADS \
     --db $REF \
     --sizein \
     --sizeout \
@@ -195,8 +189,8 @@ echo Sum of unique non-chimeric, non-singleton sequences in each sample: $(grep 
 echo
 echo Cluster at 97% and relabel with OTU_n, generate OTU table
 
-$VSEARCH --threads $THREADS \
-    --cluster_size all.nonchimeras.fasta \
+$VSEARCH --cluster_size all.nonchimeras.fasta \
+    --threads $THREADS \
     --id 0.97 \
     --strand plus \
     --sizein \
