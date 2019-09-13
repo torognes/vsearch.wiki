@@ -4,6 +4,7 @@ You can also get help by visiting the [VSEARCH Web Forum](https://groups.google.
 
 # Frequently Asked Questions
 * [Example VSEARCH pipeline](https://github.com/torognes/vsearch/wiki/VSEARCH-pipeline)
+* [Alternative VSEARCH pipeline](https://github.com/torognes/vsearch/wiki/Alternative-VSEARCH-pipeline)
 * [Chimera detection](https://github.com/torognes/vsearch/wiki/Chimera)
 * [Clustering](https://github.com/torognes/vsearch/wiki/Clustering)
 * [Prefix Dereplication](https://github.com/torognes/vsearch/wiki/prefix-dereplication)
