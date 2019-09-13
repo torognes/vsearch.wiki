@@ -4,6 +4,8 @@ This is an example of how you may use VSEARCH to process a 16S rRNA dataset and 
 
 It is a more traditional pipeline and in contrast to the earlier example pipeline, it does not use a custom perl script.
 
+The example also shows how Swarm may be used for clustering (currently commented out).
+
 ```sh
 #!/bin/sh
 
