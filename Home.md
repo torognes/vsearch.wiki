@@ -3,10 +3,9 @@ Welcome to the VSEARCH wiki! You will find here more documentation material rega
 You can also get help by visiting the [VSEARCH Web Forum](https://groups.google.com/forum/#!forum/vsearch-forum).
 
 # Frequently Asked Questions
-* [Example VSEARCH pipeline](https://github.com/torognes/vsearch/wiki/VSEARCH-pipeline)
+* [Example VSEARCH pipeline](VSEARCH-pipeline)
 * [Alternative VSEARCH pipeline](Alternative-VSEARCH-pipeline)
-* [Chimera detection](https://github.com/torognes/vsearch/wiki/Chimera)
-* [Clustering](https://github.com/torognes/vsearch/wiki/Clustering)
-* [Prefix Dereplication](https://github.com/torognes/vsearch/wiki/prefix-dereplication)
-* [Abundance-based vs. distance-based greedy clustering](https://github.com/torognes/vsearch/wiki/Difference-between-abundance-based-and-distance-based-greedy-clustering-%28AGC-vs.-DGC%29)
-
+* [Chimera detection](Chimera)
+* [Clustering](Clustering)
+* [Prefix Dereplication](prefix-dereplication)
+* [Abundance-based vs. distance-based greedy clustering](Difference-between-abundance-based-and-distance-based-greedy-clustering-%28AGC-vs.-DGC%29)
