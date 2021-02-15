@@ -18,6 +18,8 @@ PERL=$(which perl)
 VSEARCH=$(which vsearch)
 SWARM=$(which swarm)
 REF=../gold.fasta
+MISEQSOPDATA="https://mothur.s3.us-east-2.amazonaws.com/wiki/miseqsopdata.zip"
+GOLD="https://mothur.s3.us-east-2.amazonaws.com/wiki/silva.gold.bacteria.zip"
 
 CLUSTERID=0.97
 MAXEE=1.0
@@ -26,24 +28,24 @@ date
 
 echo Obtaining Mothur MiSeq SOP tutorial dataset
 
-if [ ! -e MiSeqSOPData.zip ]; then
-    wget https://www.mothur.org/w/images/d/d6/MiSeqSOPData.zip
+if [ ! -e miseqsopdata.zip ]; then
+    wget $MISEQSOPDATA
 fi
 
 echo Decompressing...
-unzip -u -o MiSeqSOPData.zip
+unzip -u -o miseqsopdata.zip
 
 echo
 echo Obtaining Gold reference database for chimera detection
 
 if [ ! -e gold.fasta ]; then
 
-    if [ ! -e Silva.gold.bacteria.zip ]; then
-        wget https://www.mothur.org/w/images/f/f1/Silva.gold.bacteria.zip
+    if [ ! -e silva.gold.bacteria.zip ]; then
+        wget $GOLD
     fi
 
     echo Decompressing and reformatting...
-    unzip -p Silva.gold.bacteria.zip silva.gold.align | \
+    unzip -p silva.gold.bacteria.zip silva.gold.align | \
         sed -e "s/[.-]//g" > gold.fasta
 
 fi
