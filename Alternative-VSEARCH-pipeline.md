@@ -140,7 +140,7 @@ $VSEARCH --derep_fulllength all.fasta \
     --output derep.fasta
 
 echo
-echo Unique non-singleton sequences: $(grep -c "^>" derep.fasta)
+echo Unique sequences: $(grep -c "^>" derep.fasta)
 echo
 echo Cluster sequences using VSEARCH
 echo
