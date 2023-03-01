@@ -9,7 +9,7 @@ Here is a C++11 draft-implementation of a potential memory-friendly `fastq_syncp
 #include <string>
 
 // Summary:
-// - assume entries on 4 lines, with headers ending with '/1' or '/2',
+// - assume entries on 4 lines, with headers ending with '/1' or '/2', no empty entries
 // - for each R2 entry, record header string, begin and end,
 // - for each R1 entry, if present in R2, then write to 'synced' files,
 // - if not, write to 'orphan' files
@@ -48,7 +48,6 @@ auto parse_R2 () -> Map {
       R2_map[header] = {start, end - start};
       start = end;
     }
-  R2_entries.close();
 
   return R2_map;
 }
@@ -118,12 +117,6 @@ auto read_R1 (Map& R2_map, std::string & buffer) -> void {
       orphan_R1 << line << '\n';
     }
   }
-
-  orphan_R1.close();
-  synced_R1.close();
-  synced_R2.close();
-  R2_entries.close();
-  R1_entries.close();
 }
 
 
@@ -138,11 +131,7 @@ auto flush_R2 (const Map& R2_map, std::string & buffer) -> void {
     R2_entries.seekg(start);
     R2_entries.read(&buffer[0], offset);
     orphan_R2.write(&buffer[0], offset);
-    buffer.clear();
   }
-
-  orphan_R2.close();
-  R2_entries.close();
 }
 
 
@@ -165,5 +154,4 @@ auto main() -> int {
 
   return 0;
 }
-
 ```
