@@ -271,7 +271,7 @@ my $ok = 0;
 open(F1, $fasta1);
 while (<F1>)
 {
-    if (/^>([^ ;]+)/)
+    if (/^>([^\s;]+)/)
     {
      	$ok = $accepted{$1};
     }
